@@ -185,4 +185,25 @@
 
     sections.forEach((section) => observer.observe(section));
   }
+
+  /* ------------------------------------------------------------------------
+     5. Reliable Scroll-to-Top for #top Links
+     ------------------------------------------------------------------------ */
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+      });
+
+      navLinks.forEach((navLink) => navLink.removeAttribute("aria-current"));
+
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    });
+  });
 })();
