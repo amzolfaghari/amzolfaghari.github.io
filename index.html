@@ -31,6 +31,7 @@
     rel="stylesheet"
   />
 
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
 </head>
@@ -66,6 +67,9 @@
         </ul>
       </nav>
     </div>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <main id="main-content">
@@ -92,11 +96,11 @@
           <div class="hero-actions">
             <a class="btn btn--primary" href="#work">
               <span>Explore Work & Builds</span>
-              <span aria-hidden="true">↓</span>
+              <span class="btn-arrow btn-arrow--down" aria-hidden="true">↓</span>
             </a>
             <a class="btn btn--amber" href="#connect">
               <span>Connect</span>
-              <span aria-hidden="true">→</span>
+              <span class="btn-arrow btn-arrow--right" aria-hidden="true">→</span>
             </a>
             <button
               type="button"
@@ -152,10 +156,40 @@
       </div>
     </section>
 
+    <!-- Kinetic Neobrutalist Discipline Ticker -->
+    <div class="ticker" role="region" aria-label="Core disciplines" tabindex="0">
+      <div class="ticker-viewport">
+        <ul class="ticker-track">
+          <li><span>SOFTWARE &amp; SYSTEMS</span><span class="ticker-sep" aria-hidden="true">✦</span></li>
+          <li><span>UI/UX DESIGN</span><span class="ticker-sep" aria-hidden="true">✦</span></li>
+          <li><span>FRONTEND ENGINEERING</span><span class="ticker-sep" aria-hidden="true">✦</span></li>
+          <li><span>APPLIED AI</span><span class="ticker-sep" aria-hidden="true">✦</span></li>
+          <li><span>LOCAL-FIRST TOOLS</span><span class="ticker-sep" aria-hidden="true">✦</span></li>
+          <li><span>FIGMA TO CODE</span><span class="ticker-sep" aria-hidden="true">✦</span></li>
+        </ul>
+        <ul class="ticker-track" aria-hidden="true">
+          <li><span>SOFTWARE &amp; SYSTEMS</span><span class="ticker-sep">✦</span></li>
+          <li><span>UI/UX DESIGN</span><span class="ticker-sep">✦</span></li>
+          <li><span>FRONTEND ENGINEERING</span><span class="ticker-sep">✦</span></li>
+          <li><span>APPLIED AI</span><span class="ticker-sep">✦</span></li>
+          <li><span>LOCAL-FIRST TOOLS</span><span class="ticker-sep">✦</span></li>
+          <li><span>FIGMA TO CODE</span><span class="ticker-sep">✦</span></li>
+        </ul>
+        <ul class="ticker-track" aria-hidden="true">
+          <li><span>SOFTWARE &amp; SYSTEMS</span><span class="ticker-sep">✦</span></li>
+          <li><span>UI/UX DESIGN</span><span class="ticker-sep">✦</span></li>
+          <li><span>FRONTEND ENGINEERING</span><span class="ticker-sep">✦</span></li>
+          <li><span>APPLIED AI</span><span class="ticker-sep">✦</span></li>
+          <li><span>LOCAL-FIRST TOOLS</span><span class="ticker-sep">✦</span></li>
+          <li><span>FIGMA TO CODE</span><span class="ticker-sep">✦</span></li>
+        </ul>
+      </div>
+    </div>
+
     <!-- Section 01: Selected Work & Active Builds -->
     <section class="section section--banded" id="work" aria-labelledby="work-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="section-index">01 / WORK & REPOSITORIES</p>
             <h2 class="section-title" id="work-heading">Selected Work & Active Builds</h2>
@@ -168,7 +202,7 @@
         </div>
 
         <!-- Interactive Focus Filter Bar -->
-        <div class="filter-bar" role="region" aria-label="Filter projects by focus area">
+        <div class="filter-bar reveal" role="region" aria-label="Filter projects by focus area">
           <div class="filter-group" role="group" aria-label="Focus area filters">
             <button
               type="button"
@@ -209,9 +243,9 @@
         </div>
 
         <!-- Work Grid -->
-        <div class="work-grid" id="work-grid">
+        <div class="work-grid reveal-stagger" id="work-grid">
           <!-- Card 01 -->
-          <article class="work-card" data-categories="software-systems ui-ux">
+          <article class="work-card reveal" data-categories="software-systems ui-ux">
             <div class="work-card-top">
               <span class="mono-label">BUILD 01 · SOFTWARE & SYSTEMS</span>
               <span class="badge badge--cobalt">LIVE REPO</span>
@@ -237,13 +271,13 @@
                 rel="noopener noreferrer"
               >
                 <span>View Repository</span>
-                <span aria-hidden="true">↗</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
 
           <!-- Card 02 -->
-          <article class="work-card" data-categories="frontend-ai ui-ux">
+          <article class="work-card reveal" data-categories="frontend-ai ui-ux">
             <div class="work-card-top">
               <span class="mono-label">BUILD 02 · FRONTEND & UI/UX</span>
               <span class="badge badge--cobalt">LIVE REPO</span>
@@ -268,7 +302,7 @@
                 rel="noopener noreferrer"
               >
                 <span>View Repository</span>
-                <span aria-hidden="true">↗</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
@@ -284,7 +318,7 @@
         </div>
 
         <!-- Honest GitHub Activity Banner -->
-        <div class="repo-banner">
+        <div class="repo-banner reveal">
           <div class="repo-banner-text">
             <span class="mono-label">BUILDING IN PUBLIC</span>
             <p>
@@ -299,7 +333,7 @@
             rel="noopener noreferrer"
           >
             <span>github.com/amzolfaghari</span>
-            <span aria-hidden="true">↗</span>
+            <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -308,7 +342,7 @@
     <!-- Section 02: Capabilities & Stack -->
     <section class="section" id="capabilities" aria-labelledby="capabilities-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="section-index">02 / CAPABILITIES & STACK</p>
             <h2 class="section-title" id="capabilities-heading">How My Stack Fits Together</h2>
@@ -319,9 +353,9 @@
           </p>
         </div>
 
-        <div class="cap-grid">
+        <div class="cap-grid reveal-stagger">
           <!-- Track 1 -->
-          <article class="cap-card">
+          <article class="cap-card reveal">
             <header class="cap-card-header cap-card-header--muted">
               <span class="mono-label">TRACK 01</span>
               <h3>Software & Systems</h3>
@@ -340,7 +374,7 @@
           </article>
 
           <!-- Track 2 -->
-          <article class="cap-card">
+          <article class="cap-card reveal">
             <header class="cap-card-header cap-card-header--coral">
               <span class="mono-label">TRACK 02</span>
               <h3>UI/UX Design</h3>
@@ -359,7 +393,7 @@
           </article>
 
           <!-- Track 3 -->
-          <article class="cap-card">
+          <article class="cap-card reveal">
             <header class="cap-card-header cap-card-header--amber">
               <span class="mono-label">TRACK 03 · CURRENTLY EXPANDING</span>
               <h3>Frontend & AI</h3>
@@ -378,7 +412,7 @@
           </article>
 
           <!-- Track 4 -->
-          <article class="cap-card">
+          <article class="cap-card reveal">
             <header class="cap-card-header cap-card-header--muted">
               <span class="mono-label">TRACK 04</span>
               <h3>Engineering Workflow</h3>
@@ -401,7 +435,7 @@
     <!-- Section 03: About & Working Principles -->
     <section class="section section--banded" id="about" aria-labelledby="about-heading">
       <div class="container about-grid">
-        <div class="about-bio">
+        <div class="about-bio reveal">
           <p class="section-index">03 / BACKGROUND</p>
           <h2 class="section-title" id="about-heading">Engineering Rigor Meets Interface Craft</h2>
           <p>
@@ -418,26 +452,26 @@
           </p>
         </div>
 
-        <div class="principles-panel" aria-label="Working principles">
+        <div class="principles-panel reveal" aria-label="Working principles">
           <div class="principles-header">
             <span class="mono-label">OPERATING PRINCIPLES</span>
           </div>
-          <ol class="principles-list">
-            <li>
+          <ol class="principles-list reveal-stagger">
+            <li class="reveal">
               <span class="principle-num">01</span>
               <div>
                 <h3>Clarity over visual noise</h3>
                 <p>Every border, contrast shift, and interaction state should communicate meaning.</p>
               </div>
             </li>
-            <li>
+            <li class="reveal">
               <span class="principle-num">02</span>
               <div>
                 <h3>Systems thinking in UI</h3>
                 <p>Consistent spacing grids, reusable tokens, and semantic markup scale cleanly.</p>
               </div>
             </li>
-            <li>
+            <li class="reveal">
               <span class="principle-num">03</span>
               <div>
                 <h3>Honest iteration</h3>
@@ -452,7 +486,7 @@
     <!-- Section 04: Connect -->
     <section class="section" id="connect" aria-labelledby="connect-heading">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="section-index">04 / CONNECT</p>
             <h2 class="section-title" id="connect-heading">Let's Talk or Collaborate</h2>
@@ -464,7 +498,7 @@
         </div>
 
         <!-- Direct Email Action Strip -->
-        <div class="email-box">
+        <div class="email-box reveal">
           <div class="email-box-info">
             <span class="mono-label">DIRECT EMAIL</span>
             <p class="email-address">aminzolfaghari185@gmail.com</p>
@@ -480,15 +514,15 @@
             </button>
             <a class="btn btn--primary" href="mailto:aminzolfaghari185@gmail.com">
               <span>Send Email</span>
-              <span aria-hidden="true">↗</span>
+              <span class="btn-arrow btn-arrow--diag" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
         <!-- External Profiles Grid -->
-        <div class="connect-grid">
+        <div class="connect-grid reveal-stagger">
           <a
-            class="connect-card"
+            class="connect-card reveal"
             href="https://github.com/amzolfaghari"
             target="_blank"
             rel="noopener noreferrer"
@@ -502,7 +536,7 @@
           </a>
 
           <a
-            class="connect-card"
+            class="connect-card reveal"
             href="https://www.linkedin.com/in/mohammad-amin-zolfaghari"
             target="_blank"
             rel="noopener noreferrer"
@@ -516,7 +550,7 @@
           </a>
 
           <a
-            class="connect-card"
+            class="connect-card reveal"
             href="https://t.me/zolfaghari_amin"
             target="_blank"
             rel="noopener noreferrer"
@@ -529,7 +563,7 @@
             <p class="connect-handle">@zolfaghari_amin</p>
           </a>
 
-          <a class="connect-card" href="mailto:aminzolfaghari185@gmail.com">
+          <a class="connect-card reveal" href="mailto:aminzolfaghari185@gmail.com">
             <div class="connect-card-top">
               <span class="mono-label">04 · INBOX</span>
               <span class="connect-arrow" aria-hidden="true">↗</span>
@@ -551,7 +585,7 @@
       </p>
       <a class="back-to-top" href="#top">
         <span>Back to top</span>
-        <span aria-hidden="true">↑</span>
+        <span class="btn-arrow btn-arrow--up" aria-hidden="true">↑</span>
       </a>
     </div>
   </footer>
@@ -560,6 +594,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
     <span class="toast-indicator" aria-hidden="true">✓</span>
     <span id="toast-message">Copied to clipboard</span>
+    <span class="toast-progress" id="toast-progress" aria-hidden="true"></span>
   </div>
 </body>
 </html>
